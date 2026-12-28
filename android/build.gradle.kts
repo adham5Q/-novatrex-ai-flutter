@@ -31,6 +31,12 @@ subprojects {
     }
 }
 
+subprojects { // لكل مكتبة في المشروع
+    afterEvaluate { // بعد ما المكتبة تحط إعداداتها القديمة
+        (extensions.findByName("android") as? com.android.build.gradle.BaseExtension)?.compileSdkVersion(36) // بنخليها 36
+    }
+}
+
 subprojects {
     project.evaluationDependsOn(":app")
 }
